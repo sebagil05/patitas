@@ -65,3 +65,56 @@ Cada atención dura **20 min** (1 consultorio).
 | `Cola` | FIFO (primero en entrar, primero en salir) | Turnos de urgencias y consultas generales en `Recepcion` | `encolar`, `desencolar`, `verFrente` `O(1)` |
 | `Pila` | LIFO (último en entrar, primero en salir) | Pilas de deshacer y rehacer en `Editor` | `apilar`, `desapilar`, `verTope` `O(1)` |
 | `Map` (`RegistroClinico`) | Clave–valor | Índice de historiales por nombre de mascota | `get`, `set`, `has` `O(1)` promedio |
+---
+
+## 9. MiniReto 9: Catálogo anidado (Recursión)
+
+### Diseño recursivo
+- **`contarServicios(categoria)`:**
+  - *Caso base implícito:* `subcategorias` está vacío -> solo cuenta `categoria.servicios.length`.
+  - *Reducción:* llama a `contarServicios(sub)` para cada subcategoría.
+  - *Combinación:* suma el conteo local con el de todas las ramas.
+- **`listarCatalogo(categoria, nivel)`:**
+  - *Caso base implícito:* sin subcategorías.
+  - *Reducción:* `listarCatalogo(sub, nivel + 1)`.
+  - *Combinación:* imprime con `"  ".repeat(nivel)`.
+- **`profundidad(categoria)`:**
+  - *Caso base explícito:* si `subcategorias.length === 0`, devuelve `1`.
+  - *Reducción y combinación:* `1 + máximo de profundidad(sub)`.
+
+### Traza de la pila de llamadas: `contarServicios(Cirugías)`
+1. Entra `contarServicios("Cirugías")` (`servicios = 0`).
+2. Entra `contarServicios("Esterilización")` (`servicios = 2`, sin subcategorías) -> retorna `2`.
+3. Entra `contarServicios("Limpieza dental")` (`servicios = 1`, sin subcategorías) -> retorna `1`.
+4. `Cirugías` combina `0 + 2 + 1` -> retorna `3`.
+
+---
+
+## 10. MiniReto 10: Error del descuento repetido
+- **Error común:** Hacer `return suma * 0.9` dentro de la misma función recursiva.
+- **Ejemplo numérico con `Cirugías`:**
+  - `Esterilización`: `280.000 + 350.000 = 630.000` -> con descuento prematuro: `567.000`.
+  - `Limpieza dental`: `150.000` -> con descuento prematuro: `135.000`.
+  - `Cirugías`: `(567.000 + 135.000) * 0.9 = 631.800` (**incorrecto**, se aplicó el 10% dos veces, equivaliendo a un 19% de descuento).
+- **Solución correcta:** Separar `sumarServicios` (retorna `780.000`) y aplicar `* 0.9` una sola vez en `precioPaquete` -> **`702.000`**.
+
+---
+
+## 11. MiniReto 11: Recursión sobre `ListaEnlazada`
+
+- **Por qué `imprimirAlReves()` funciona sin pilas explícitas:** Cada llamada recursiva queda apilada en la **pila de llamadas (Call Stack)** de JavaScript. Al hacer `console.log` *después* de la llamada recursiva, los datos se imprimen al desapilarse (LIFO), de la cola hacia la cabeza.
+- **Desbordamiento con 100.000 nodos:** Al ejecutar `tamanioRecursivo()` sobre 100.000 nodos, Node.js lanza `RangeError: Maximum call stack size exceeded` porque cada nodo agrega un marco a la pila de llamadas (`O(n)` en memoria de pila), superando el límite del motor V8.
+
+| Operación | Iterativa (tiempo / espacio) | Recursiva (tiempo / espacio) | Versión oficial elegida |
+| :--- | :--- | :--- | :--- |
+| `tamanio` | `O(1)` / `O(1)` | `O(n)` / `O(n)` (pila) | **Iterativa** (evita desbordamiento) |
+| `costoTotal` | `O(n)` / `O(1)` | `O(n)` / `O(n)` (pila) | **Iterativa** (sin riesgo de stack overflow) |
+| `buscar` | `O(n)` / `O(1)` | `O(n)` / `O(n)` (pila) | **Iterativa** (misma velocidad, `O(1)` memoria) |
+| `imprimirAlReves` | `O(n)` / `O(n)` (pila aux) | `O(n)` / `O(n)` (pila) | **Recursiva** solo para historiales cortos |
+
+---
+
+## 12. MiniReto 12: Cierre de la semana (12 MiniRetos)
+- **Día 1 (1–4):** `Nodo`, `ListaEnlazada` y `RegistroClinico` (secuencial para historiales clínicos).
+- **Día 2 (5–8):** `Cola` (FIFO para sala de espera y prioridad de urgencias) y `Pila` (LIFO para deshacer/rehacer en `Editor`).
+- **Día 3 (9–12):** Recursión sobre árbol de catálogo (`catalogo.js`), análisis de pila en listas y lanzamiento de **Patitas Motor v1.0** (`demo.js` y `pruebas/todo.js`).
