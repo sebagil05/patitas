@@ -25,3 +25,17 @@ node pruebas/lista.js
 
 # 3. Reporte clínico completo v0.1 (MiniReto 4)
 node src/reporte.js
+## Cómo ejecutarlo (Patitas Motor v0.2)
+```bash
+# Pruebas de nodos y lista enlazada (v0.1)
+node pruebas/nodos.js
+node pruebas/lista.js
+
+# Prueba de cola FIFO y benchmark de 100.000 turnos (MiniReto 5)
+node pruebas/cola.js
+
+# Prueba de editor con deshacer y rehacer (MiniReto 7)
+node pruebas/editor.js
+
+# Simulación completa de la mañana del sábado (MiniRetos 6 y 8)
+node src/simulacion.js
