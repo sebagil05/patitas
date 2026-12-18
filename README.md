@@ -39,3 +39,27 @@ node pruebas/editor.js
 
 # Simulación completa de la mañana del sábado (MiniRetos 6 y 8)
 node src/simulacion.js
+# Patitas Motor v1.0
+
+Motor clínico veterinario en **Node.js** que integra listas enlazadas, colas FIFO, pilas LIFO y recursión sobre árboles.
+
+## Estructuras implementadas y complejidades
+
+| Estructura | Uso en Patitas | Operaciones principales | Complejidad temporal | Complejidad espacial |
+| :--- | :--- | :--- | :--- | :--- |
+| `Nodo` | Unidad base de lista, cola y pila | Constructor | `O(1)` | `O(1)` |
+| `ListaEnlazada` | Historial clínico cronológico por mascota | `agregarAlInicio`, `agregarAlFinal` / `buscar`, `eliminar` | `O(1)` / `O(n)` | `O(n)` |
+| `Cola` | Sala de espera (urgencias y generales en `Recepcion`) | `encolar`, `desencolar`, `verFrente` | `O(1)` | `O(n)` |
+| `Pila` | Deshacer y rehacer acciones en `Editor` | `apilar`, `desapilar`, `verTope` | `O(1)` | `O(n)` |
+| Árbol (`catalogo.js`) | Categorías y servicios anidados | `contarServicios`, `buscarServicio`, `rutaDeServicio`, `precioPaquete` | `O(n)` | `O(h)` (profundidad) |
+
+## Cómo ejecutarlo
+```bash
+# Demostración completa del motor Patitas v1.0
+node demo.js
+
+# Suite automatizada de pruebas (OK / FALLA)
+node pruebas/todo.js
+
+# Prueba de equivalencia y desbordamiento de pila en listas
+node pruebas/recursionLista.js

@@ -1,4 +1,4 @@
-const Nodo = require("../src/nodo");
+const Nodo = require("../src/estructuras/nodo");
 
 // 1. Crear los tres nodos con las atenciones de Lola
 const n1 = new Nodo({

@@ -1,4 +1,4 @@
-const ListaEnlazada = require("../src/listaenlazada");
+const ListaEnlazada = require("../src/estructuras/listaenlazada");
 
 function verificarEstado(etiqueta, lista) {
   console.log(`\n[${etiqueta}]`);

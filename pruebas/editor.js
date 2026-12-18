@@ -1,5 +1,5 @@
-const RegistroClinico = require("../src/registroclinico");
-const Editor = require("../src/editor");
+const RegistroClinico = require("../src/dominio/registroclinico");
+const Editor = require("../src/dominio/editor");
 
 const registro = new RegistroClinico();
 const editor = new Editor(registro);

@@ -1,4 +1,4 @@
-const Cola = require("../src/cola");
+const Cola = require("../src/estructuras/cola");
 
 console.log("=== PRUEBA MINI RETO 5: COLA FIFO (5 TURNOS) ===\n");
 const cola = new Cola();

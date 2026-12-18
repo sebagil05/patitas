@@ -133,6 +133,42 @@ class ListaEnlazada {
 
     return null;
   }
+
+  // ================= MINI RETO 11: RECURSIÓN SOBRE NODOS =================
+
+  tamanioRecursivo() {
+    function contar(nodo) {
+      if (nodo === null) return 0;
+      return 1 + contar(nodo.siguiente);
+    }
+    return contar(this.cabeza);
+  }
+
+  costoTotalRecursivo() {
+    function sumar(nodo) {
+      if (nodo === null) return 0;
+      return (nodo.dato.costo || 0) + sumar(nodo.siguiente);
+    }
+    return sumar(this.cabeza);
+  }
+
+  buscarRecursivo(condicion) {
+    function buscarEn(nodo) {
+      if (nodo === null) return null;
+      if (condicion(nodo.dato)) return nodo.dato;
+      return buscarEn(nodo.siguiente);
+    }
+    return buscarEn(this.cabeza);
+  }
+
+  imprimirAlReves(callback = (dato) => console.log(dato)) {
+    function recorrerInverso(nodo) {
+      if (nodo === null) return;
+      recorrerInverso(nodo.siguiente);
+      callback(nodo.dato);
+    }
+    recorrerInverso(this.cabeza);
+  }
 }
 
 module.exports = ListaEnlazada;
