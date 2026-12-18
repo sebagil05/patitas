@@ -1,0 +1,27 @@
+Motor de gestión de historiales clínicos veterinarios para **Patitas**, implementado en **Node.js** con listas simplemente enlazadas.
+
+## ¿Qué es el proyecto?
+Cada paciente (mascota) mantiene su propio historial cronológico de atenciones médicas (fecha, motivo, veterinario y costo) en una lista enlazada, permitiendo:
+- Agregar nuevas atenciones al final en tiempo constante `O(1)`.
+- Digitalizar atenciones antiguas al inicio en tiempo constante `O(1)`.
+- Buscar registros (por ejemplo, la última vacunación), insertar en medio y eliminar corrigiendo la cadena sin dejar enlaces rotos.
+- Generar un reporte clínico por mascota con total de atenciones, costo acumulado y última vacunación registrada.
+
+## Estructuras incluidas
+- **`src/Nodo.js`**: Pieza básica con `dato` y referencia `siguiente` (inicialmente `null`).
+- **`src/ListaEnlazada.js`**: Lista simplemente enlazada con `cabeza`, `cola` y `tamanio`. Incluye `agregarAlFinal`, `agregarAlInicio`, `recorrer`, `aArreglo`, `estaVacia`, `obtenerTamanio`, `buscar`, `insertarDespuesDe` y `eliminar`.
+- **`src/RegistroClinico.js`**: Índice basado en `Map` que administra una `ListaEnlazada` independiente por cada mascota.
+- **`src/reporte.js`**: Carga los historiales de Lola, Toby y Mía e imprime el reporte clínico completo.
+
+## Cómo ejecutarlo
+Asegúrate de tener **Node.js (LTS)** instalado y ejecuta desde la raíz del proyecto:
+
+```bash
+# 1. Prueba de nodos enlazados manualmente (MiniReto 1)
+node pruebas/nodos.js
+
+# 2. Pruebas de inserción, búsqueda y casos borde (MiniRetos 2 y 3)
+node pruebas/lista.js
+
+# 3. Reporte clínico completo v0.1 (MiniReto 4)
+node src/reporte.js
